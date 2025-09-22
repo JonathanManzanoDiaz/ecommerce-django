@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+
+{% block title %}New conversation{% endblock %}
+
+{% block content %}
+
+<h1 class="m-6 text-3xl">New conversation</h1>
+    <div class="space-y-6 ">
+    {% for conversation in conversations %}
+        <a href="{% url 'conversation:detail' conversation.id %}">
+            <div class="m-4 py-6 flex bg-grey-100 rounded-xl border border-gray-300 w-full">
+                <div class="pr-6 px-6">
+                    <img src="{{ conversation.item.image.url }}" alt="{{ conversation.item.name }}" class="w-20 rounded-xl">
+                </div>
+                <div class="border border-gray-300 p-4 rounded-xl w-full">
+                    {% for member in conversation.members.all %}
+                        {% if member != request.user %}
+                            <p class="mb"><strong>{{ member.username }}</strong> | {{ conversation.modified_at }}</p>
+                            <p>{{ conversation.item.name }}</p>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            
+    </div>
+    {% endfor %}
+{% endblock %}
